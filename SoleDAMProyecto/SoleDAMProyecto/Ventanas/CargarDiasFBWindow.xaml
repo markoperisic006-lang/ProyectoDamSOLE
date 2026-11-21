@@ -1,0 +1,201 @@
+<Window x:Class="SoleDAMProyecto.Ventanas.CargarDiasFBWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cargar Días F/B - Mosco Days"
+        Height="820" Width="1280" MinHeight="700" MinWidth="1120"
+        Background="#0B0A14" FontFamily="Segoe UI" Language="es-ES"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="BotonSecundario" TargetType="Button">
+            <Setter Property="Background" Value="#161426"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#4C3F91"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="11" Padding="12,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FFC107"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#1F1C36"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botones de acción de abajo (Bloqueado / No bloqueado / Añadir festivo) -->
+        <Style x:Key="BotonAccion" TargetType="Button">
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="13" Padding="20,8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#1A1A24"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#2A2B3A"/>
+                                <Setter Property="Foreground" Value="#6B7280"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotonBloqueado" TargetType="Button" BasedOn="{StaticResource BotonAccion}">
+            <Setter Property="Background" Value="#261116"/>
+            <Setter Property="BorderBrush" Value="#E14040"/>
+            <Setter Property="Foreground" Value="#FCA5A5"/>
+        </Style>
+
+        <Style x:Key="BotonNoBloqueado" TargetType="Button" BasedOn="{StaticResource BotonAccion}">
+            <Setter Property="Background" Value="#12241D"/>
+            <Setter Property="BorderBrush" Value="#22A060"/>
+            <Setter Property="Foreground" Value="#A7F3D0"/>
+        </Style>
+
+        <Style x:Key="BotonFestivo" TargetType="Button" BasedOn="{StaticResource BotonAccion}">
+            <Setter Property="Background" Value="#26200D"/>
+            <Setter Property="BorderBrush" Value="#EAB308"/>
+            <Setter Property="Foreground" Value="#FDE68A"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera: volver, título, leyenda de colores y usuario -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                <Button x:Name="VolverInicioBoto" Content="← Inicio" Style="{StaticResource BotonSecundario}"
+                        Width="96" Height="38" Margin="0,0,12,0" Click="VolverInicioBoto_Click"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="CARGAR DÍAS F/B" Foreground="#C7C9E8" FontSize="12.5" FontWeight="Bold"/>
+                    <TextBlock Text="Festivos (amarillo) y días bloqueados (rojo)" Foreground="#9CA3AF" FontSize="13"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Border Grid.Column="1" Background="#0F0F18" BorderBrush="#2A2B3A" BorderThickness="1.5"
+                    CornerRadius="12" Padding="14,7" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Margin="6,0,6,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="11" Height="11" CornerRadius="6" Background="#22A060" VerticalAlignment="Center"/>
+                    <TextBlock Text="Libre" Foreground="#22A060" FontSize="13" FontWeight="SemiBold" Margin="6,0,16,0" VerticalAlignment="Center"/>
+                    <Border Width="11" Height="11" CornerRadius="6" Background="#EAB308" VerticalAlignment="Center"/>
+                    <TextBlock Text="Festivo" Foreground="#EAB308" FontSize="13" FontWeight="SemiBold" Margin="6,0,16,0" VerticalAlignment="Center"/>
+                    <Border Width="11" Height="11" CornerRadius="6" Background="#E14040" VerticalAlignment="Center"/>
+                    <TextBlock Text="Bloqueado" Foreground="#E14040" FontSize="13" FontWeight="SemiBold" Margin="6,0,16,0" VerticalAlignment="Center"/>
+                    <Border Width="11" Height="11" CornerRadius="6" Background="#7A7E96" VerticalAlignment="Center"/>
+                    <TextBlock Text="Fin semana" Foreground="#9CA3AF" FontSize="13" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock Text="Director / Admin" Foreground="White" FontSize="13.5" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <Border Width="36" Height="36" CornerRadius="18" Background="#1B1A4A" BorderBrush="#6366F1" BorderThickness="1.5">
+                    <TextBlock Text="👤" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Calendario -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#0F0F18" BorderBrush="#2A2B3A" BorderThickness="1.5"
+                    CornerRadius="14,14,0,0" Padding="12,8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+                        <Button x:Name="MesAnteriorBoto" Content="‹" Style="{StaticResource BotonSecundario}"
+                                Width="40" Height="34" FontSize="19" Click="MesAnteriorBoto_Click"/>
+                        <TextBlock x:Name="MesActualLabel" Text="Noviembre 2026" Width="250" TextAlignment="Center"
+                                   VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                        <Button x:Name="MesSiguienteBoto" Content="›" Style="{StaticResource BotonSecundario}"
+                                Width="40" Height="34" FontSize="19" Click="MesSiguienteBoto_Click"/>
+                    </StackPanel>
+
+                    <UniformGrid Grid.Row="1" Columns="7">
+                        <TextBlock Text="LUN" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="MAR" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="MIÉ" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="JUE" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="VIE" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="SÁB" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Text="DOM" TextAlignment="Center" Foreground="#9CA3AF" FontWeight="Bold" FontSize="12"/>
+                    </UniformGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Background="#0F0F18" BorderBrush="#2A2B3A" BorderThickness="1.5,0,1.5,1.5"
+                    CornerRadius="0,0,14,14" Padding="8">
+                <UniformGrid x:Name="CalendarioDiasGrid" Rows="6" Columns="7"/>
+            </Border>
+        </Grid>
+
+        <!-- Barra inferior: días elegidos y botones de acción -->
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" TextWrapping="Wrap" FontSize="14.5" Margin="0,0,0,12">
+                <Run Text="Seleccionados: " Foreground="#9CA3AF"/>
+                <Run x:Name="DiasSeleccionadosInfoRun" Foreground="White" FontWeight="SemiBold"/>
+            </TextBlock>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="ElegirRangoBoto" Content="📅 Elegir rango" Style="{StaticResource BotonSecundario}"
+                        Width="170" Height="48" Margin="0,0,12,0" Click="ElegirRangoBoto_Click"/>
+                <Button x:Name="MarcarBloqueadoBoto" Content="Bloqueado" Style="{StaticResource BotonBloqueado}"
+                        Width="160" Height="48" Margin="0,0,12,0" IsEnabled="False" Click="MarcarBloqueadoBoto_Click"/>
+                <Button x:Name="MarcarNoBloqueadoBoto" Content="No bloqueado" Style="{StaticResource BotonNoBloqueado}"
+                        Width="170" Height="48" Margin="0,0,12,0" IsEnabled="False" Click="MarcarNoBloqueadoBoto_Click"/>
+                <Button x:Name="AnadirFestivoBoto" Content="Añadir festivo" Style="{StaticResource BotonFestivo}"
+                        Width="180" Height="48" IsEnabled="False" Click="AnadirFestivoBoto_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
