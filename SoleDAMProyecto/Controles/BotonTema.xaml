@@ -1,0 +1,36 @@
+<UserControl x:Class="SoleDAMProyecto.Controles.BotonTema"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="38" Height="38">
+    <Button x:Name="Boton" Cursor="Hand" Click="Boton_Click"
+            ToolTip="Cambiar entre modo día y modo noche">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <!-- Sin círculo: solo el icono. El fondo transparente permite pulsar en toda la zona -->
+                <Border x:Name="Bd" Background="Transparent">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bd" Property="Opacity" Value="0.7"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+
+        <Viewbox Width="24" Height="24">
+            <Grid Width="24" Height="24">
+
+                <!-- SOL: disco central + 8 rayos con puntas redondeadas -->
+                <Canvas x:Name="Sol" Width="24" Height="24">
+                    <Ellipse x:Name="SolDisco" Width="10" Height="10" Canvas.Left="7" Canvas.Top="7"/>
+                    <Path x:Name="SolRayos" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M12,1 L12,4 M12,20 L12,23 M1,12 L4,12 M20,12 L23,12 M4.2,4.2 L6.3,6.3 M17.7,17.7 L19.8,19.8 M19.8,4.2 L17.7,6.3 M6.3,17.7 L4.2,19.8"/>
+                </Canvas>
+
+                <!-- LUNA: media luna -->
+                <Path x:Name="Luna" Data="M21,12.8 A9,9 0 1 1 11.2,3 A7,7 0 0 0 21,12.8 Z"/>
+            </Grid>
+        </Viewbox>
+    </Button>
+</UserControl>

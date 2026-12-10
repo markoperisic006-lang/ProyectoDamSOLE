@@ -1,0 +1,99 @@
+﻿<Window x:Class="SoleDAMProyecto.Ventanas.ProfesoradoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="clr-namespace:SoleDAMProyecto.Controles"
+        Title="Profesorado - Mosco Days"
+        Height="820" Width="1280" MinHeight="640" MinWidth="900"
+        Background="{DynamicResource C_0B0A14}" FontFamily="Segoe UI" Language="es-ES"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="BotonSecundario" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource C_161426}"/>
+            <Setter Property="Foreground" Value="{DynamicResource C_Texto}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource C_4C3F91}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="11" Padding="12,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource C_FFC107}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource C_1F1C36}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="VolverInicioBoto" Grid.Column="0" Content="← Inicio" Style="{StaticResource BotonSecundario}"
+                    Width="96" Height="38" Margin="0,0,14,0" Click="VolverInicioBoto_Click"/>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="PROFESORADO" Foreground="{DynamicResource C_C7C9E8}" FontSize="12.5" FontWeight="Bold"/>
+                <TextBlock x:Name="ResumenLabel" Text="Todos los profesores registrados" Foreground="{DynamicResource C_9CA3AF}" FontSize="13"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <ctl:BotonTema Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="UsuarioNombreLabel" Text="Director / Admin" Foreground="{DynamicResource C_Texto}" FontSize="13.5" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource C_1B1A4A}" BorderBrush="{DynamicResource C_6366F1}" BorderThickness="1.5">
+                    <TextBlock Text="👤" FontSize="16" Foreground="{DynamicResource C_Texto}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Buscador -->
+        <Border Grid.Row="1" Background="{DynamicResource C_0F0F18}" BorderBrush="{DynamicResource C_2A2B3A}" BorderThickness="1.5" CornerRadius="12"
+                Padding="14,4" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="🔍" FontFamily="Segoe UI Emoji" FontSize="15" Foreground="{DynamicResource C_Texto}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="BuscarCaja" Grid.Column="1" Height="34" FontSize="14.5" VerticalContentAlignment="Center"
+                         Background="Transparent" Foreground="{DynamicResource C_Texto}" CaretBrush="{DynamicResource C_Texto}" BorderThickness="0"
+                         ToolTip="Busca por nombre, apellidos, DNI, código, departamento..."
+                         TextChanged="BuscarCaja_TextChanged"/>
+            </Grid>
+        </Border>
+
+        <!-- Tabla -->
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border x:Name="CabeceraTabla" Margin="0,0,0,8" Padding="14,6"/>
+                <StackPanel x:Name="FilasPanel"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock x:Name="EstadoLabel" Grid.Row="3" Margin="0,10,0,0" FontSize="13.5" Foreground="{DynamicResource C_9CA3AF}"/>
+    </Grid>
+</Window>
